@@ -2,7 +2,7 @@
 
 | Aero Snap | Aero Peek |
 |:---:|:---:|
-| [![Glass outline with diagonal reflections](screenshots/aero-snap.png)](screenshots/aero-snap.png) | [![Overlapping glass outlines on the desktop](screenshots/aero-peek.png)](screenshots/aero-peek.png) |
+| [![Glass outline with diagonal reflections](screenshots/aero-snap.jpg)](screenshots/aero-snap.jpg) | [![Overlapping glass outlines on the desktop](screenshots/aero-peek.jpg)](screenshots/aero-peek.jpg) |
 
 The iconic Aero Snap and Peek have returned to Windows 11!
 Faithful to the original with some tasteful edits for the modern era, this mod recreates
