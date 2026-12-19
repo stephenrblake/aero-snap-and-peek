@@ -38,12 +38,19 @@ frame inside DWM and shares its reflection settings with desktop Peek.
 enables native Peek on hover. Here Explorer draws the glass outlines and
 crossfades the desktop over your windows.
 
+The two effects share a desktop-aligned reflection pattern, monitor sizing
+and opacity. Keeping the renderer together makes the glass match when
+switching between Snap and Peek. Adding it to both existing mods would
+duplicate the renderer and introduce graphics resources and custom
+animation paths into mods built around simpler native effects.
+
 The [reflection gradient](https://github.com/ramensoftware/windows-11-taskbar-styling-guide/blob/main/Themes/Windows7/ThemeResources/AeroPeek.png)
 is built into the mod. No extra glass software is required.
 
 ## Aero Peek notes
 
-Windows 11 can hide the Show desktop button. To enable it, right-click
+Aero Peek uses its own hot corner, even when Windows hides the Show desktop
+button. To show the native button as well, right-click
 an empty area of the taskbar, select **Taskbar settings**, expand
 **Taskbar behaviors**, and check **Select the far corner of the taskbar
 to show the desktop**.
@@ -55,7 +62,22 @@ at the configured Aero Peek fade-out duration.
 For a temporary preview, hover without clicking and move away to return.
 Disabling Aero Peek leaves clicks to the [Windows taskbar setting](https://support.microsoft.com/en-us/windows/experience/personalization/customize-the-taskbar-in-windows).
 
+The default crossfade uses a snapshot of the wallpaper and desktop icons.
+Live wallpapers and widgets may disappear during Peek. For those desktops,
+try **Advanced settings > Use native desktop during Aero Peek**. Windows
+then handles the desktop transition while the glass outlines still fade.
+
 ## Aero Snap notes
+
+**Required for Snap**: In Windhawk, open **Settings > Advanced settings >
+More advanced settings > Process inclusion list**. Add `dwm.exe` on its
+own line and save. Windhawk excludes Desktop Window Manager by default.
+Peek alone does not require this step.
+
+Snap prepares about 48 MB of graphics data in Desktop Window Manager at
+startup so the first drag can animate immediately. Peek briefly uses two
+32-bit desktop-sized bitmaps during its standard crossfade setup. On two
+side-by-side 4K screens that is about 133 MB before GPU allocations.
 
 Snap uses the build profiles from [Disable acrylic Snap preview](https://windhawk.net/mods/disable-acrylic-snap-preview)
 for Windows 11 builds 22000, 22621, 22631, 26100, 26200 and 26300.
